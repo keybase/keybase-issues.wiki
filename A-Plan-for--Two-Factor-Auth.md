@@ -7,7 +7,8 @@ We've detailed the keybase authentication statement in our [API docs](https://ke
 1. The user's client asks the server for the user's _salt_ and a short-lived _login_session_ token, which we can think of as a random-challenge token.
 1. The server replies
 1. The user's client prompts the user for the user's password; call it _p_
-1. The user's client computes _k_ = **scrypt**(_salt_,_p_), then computes _h_ = **HMAC**(_k_,_login_session_), and sends _h_ to the server.
+1. The user's client computes _c_ = **scrypt**(_salt_,_p_), computes the substring _k_ = _c_[192:224], then computes _h_ = **HMAC**(_k_,_login_session_), and sends _h_ to the server.
 1. The server computes _h_ as well (it knows _k_ since the user gave it to the server on signup), and checks equality.
 1. If equal, the server sends back a session token.
 
+Keybase reserves the bytes `_c_[0:192]` as key-material for encrypting secret keys (if users choose that option).  Therefore, these bytes are never to be shared with the server or anyone else.
