@@ -15,12 +15,14 @@ Keybase reserves the bytes _c_[0:192] as key-material for encrypting secret keys
 
 ## Goals and Limitations of 2FA
 
-2FA protocols cannot protect the user from a malicious server; rather they depend upon honest server participation.  Rather, they are useful for protecting this user against password loss and theft.  If Bob uses his keybase password on LinkedIn, and Mallory steals LinkedIn's password database is compromised, 2FA gives Bob extract security --- Mallory still needs Bob's 2FA device or token to establish a session with Keybase's servers.  However, if Mallory ever got her hands on Bob's encrypted secret key, she could decrypt it because she knows Bob's password.
+2FA protocols cannot protect the user from a malicious server; rather they depend upon honest server participation.  But they are useful for protecting a user against password loss and theft.  If Bob uses his keybase password on LinkedIn, and Mallory steals LinkedIn's password database, 2FA gives Bob extra security --- Mallory still needs Bob's 2FA device or token to establish a session with Keybase's servers. 
+
+Note that if Mallory ever got her hands on Bob's encrypted secret key, she could decrypt it because she knows Bob's password; 2FA can't be involved in the encryption or decryption of Bob's secret key.
 
 ## Proposed 2FA Protocol
 
 The only change in the login protocol is in Steps 4 and 5:
 
 4. The user's client prompts for the user's 2FA token; call it _a_; it computes _c_ and _k_ as before; then computes _h_ = **HMAC**((_k_ || _a_), _login_session_), and sends (_a_,_h_) to the server.
-1. The server knows computes _h_ as well, and checks equality.  It also checks that _a_ is an acceptable 2FA token for the user.
+5. The server knows computes _h_ as well, and checks equality.  It also checks that _a_ is an acceptable 2FA token for the user.
 
