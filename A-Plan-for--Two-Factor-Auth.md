@@ -12,3 +12,15 @@ We've detailed the keybase authentication statement in our [API docs](https://ke
 1. If equal, the server sends back a session token.
 
 Keybase reserves the bytes _c_[0:192] as key-material for encrypting secret keys (if users choose that option).  Therefore, these bytes are never to be shared with the server or anyone else.
+
+## Goals and Limitations of 2FA
+
+2FA protocols cannot protect the user from a malicious server; rather they depend upon honest server participation.  Rather, they are useful for protecting this user against password loss and theft.  If Bob uses his keybase password on LinkedIn, and Mallory steals LinkedIn's password database is compromised, 2FA gives Bob extract security --- Mallory still needs Bob's 2FA device or token to establish a session with Keybase's servers.  However, if Mallory ever got her hands on Bob's encrypted secret key, she could decrypt it because she knows Bob's password.
+
+## Proposed 2FA Protocol
+
+The only change in the login protocol is in Steps 4 and 5:
+
+4. The user's client prompts for the user's 2FA token; call it _a_. The user's client computes _c_ = **scrypt**(_salt_,_p_), computes the substring _k_ = _c_[192:224], then computes _h_ = **HMAC**(_k_,_login_session_,_a_), and sends (_a_,_h_) to the server.
+1. The server knows computes _h_ as well (it knows _k_ since the user gave it to the server on signup), and checks equality.  It also checks that _a_ is an acceptable 2FA token for the user.
+
