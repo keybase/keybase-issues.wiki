@@ -17,7 +17,7 @@ Keybase reserves the bytes _c_[0:192] as key-material for encrypting secret keys
 
 2FA protocols cannot protect the user from a malicious server; rather they depend upon honest server participation.  But they are useful for protecting a user against password loss and theft.  If Bob uses his keybase password on LinkedIn, and Mallory steals LinkedIn's password database, 2FA gives Bob extra security --- Mallory still needs Bob's 2FA device or token to establish a session with Keybase's servers. 
 
-Note that if Mallory ever got her hands on Bob's encrypted secret key, she could decrypt it because she knows Bob's password; 2FA can't be involved in the encryption or decryption of Bob's secret key.
+Note that if Mallory ever got her hands on Bob's encrypted secret key, she could decrypt it because she knows Bob's password; 2FA isn't involved in the encryption or decryption of Bob's secret key.  Similarly, if Mallory installs a rootkit/keylogger on Bob's machine, 2FA won't offer much protection.  Mallory can MITM Bob's authentication session and recover his secret key.
 
 ## Proposed 2FA Protocol
 
