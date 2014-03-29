@@ -11,4 +11,4 @@ We've detailed the keybase authentication statement in our [API docs](https://ke
 1. The server computes _h_ as well (it knows _k_ since the user gave it to the server on signup), and checks equality.
 1. If equal, the server sends back a session token.
 
-Keybase reserves the bytes `_c_[0:192]` as key-material for encrypting secret keys (if users choose that option).  Therefore, these bytes are never to be shared with the server or anyone else.
+Keybase reserves the bytes _c_[0:192] as key-material for encrypting secret keys (if users choose that option).  Therefore, these bytes are never to be shared with the server or anyone else.
