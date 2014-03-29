@@ -23,6 +23,6 @@ Note that if Mallory ever got her hands on Bob's encrypted secret key, she could
 
 The only change in the login protocol is in Steps 4 and 5:
 
-4. The user's client prompts for the user's 2FA token; call it _a_; it computes _c_ and _k_ as before; then computes _h_ = **HMAC**((_k_ || _a_), _login_session_), and sends (_a_,_h_) to the server.
-5. The server knows computes _h_ as well, and checks equality.  It also checks that _a_ is an acceptable 2FA token for the user.
+* Step 4. The user's client prompts for the user's 2FA token; call it _a_; it computes _c_ and _k_ as before; then computes _h_ = **HMAC**((_k_ || _a_), _login_session_), and sends (_a_,_h_) to the server.
+* Step 5. The server knows computes _h_ as well, and checks equality.  It also checks that _a_ is an acceptable 2FA token for the user.
 
