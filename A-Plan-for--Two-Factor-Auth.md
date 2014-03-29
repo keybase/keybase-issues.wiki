@@ -21,6 +21,6 @@ Keybase reserves the bytes _c_[0:192] as key-material for encrypting secret keys
 
 The only change in the login protocol is in Steps 4 and 5:
 
-4. The user's client prompts for the user's 2FA token; call it _a_. The user's client computes _c_ = **scrypt**(_salt_,_p_), computes the substring _k_ = _c_[192:224], then computes _h_ = **HMAC**(_k_,_login_session_,_a_), and sends (_a_,_h_) to the server.
-1. The server knows computes _h_ as well (it knows _k_ since the user gave it to the server on signup), and checks equality.  It also checks that _a_ is an acceptable 2FA token for the user.
+4. The user's client prompts for the user's 2FA token; call it _a_; it computes _c_ and _k_ as before; then computes _h_ = **HMAC**((_k_ || _a_), _login_session_), and sends (_a_,_h_) to the server.
+1. The server knows computes _h_ as well, and checks equality.  It also checks that _a_ is an acceptable 2FA token for the user.
 
