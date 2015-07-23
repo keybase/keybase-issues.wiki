@@ -1,3 +1,12 @@
+## Out of date
+... according to @oconnor663 ([source](https://github.com/keybase/keybase-issues/issues/808#issuecomment-123740368))
+
+> We're not working on 2fac directly right now, and that wiki article is kind of out of date. [...]
+>
+> So long story short, we will end up with something that looks a lot like 2fac, but it will probably not involve Google Authenticator.
+
+-----
+
 There's been a lot of interest in 2FA (see [#77](https://github.com/keybase/keybase-issues/issues/77) and [#347](https://github.com/keybase/keybase-issues/issues/347)). We've been thinking about how best to do this, since our authentication process is different from most other sites.
 
 ## How Keybase Authentication Works
