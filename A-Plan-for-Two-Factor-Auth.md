@@ -1,3 +1,9 @@
+## Current implementation:
+
+As announced in the blog entry [Keybase's New Key Model](https://keybase.io/blog/keybase-new-key-model) the new key model doubles as two-factor authentication: For authentication you need the device-key (that normally should only on one machine per key) **and** the passphrase with which the key is encrypted.
+
+-----
+
 ## Out of date
 ... according to @oconnor663 ([source](https://github.com/keybase/keybase-issues/issues/808#issuecomment-123740368))
 
