@@ -1,0 +1,1 @@
+See our documentation on [Lockdown Mode](https://keybase.io/docs/lockdown/index).
